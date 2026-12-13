@@ -1,0 +1,62 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        if: ${{ hashFiles('package.json') != '' }}
+        run: npm ci || npm install
+
+      - name: Build
+        id: build
+        if: ${{ hashFiles('package.json') != '' }}
+        run: |
+          npm run build
+          echo "dir=dist" >> "$GITHUB_OUTPUT"
+          if [ ! -d dist ] && [ -d build ]; then echo "dir=build" >> "$GITHUB_OUTPUT"; fi
+          if [ ! -d dist ] && [ ! -d build ]; then echo "dir=." >> "$GITHUB_OUTPUT"; fi
+
+      - name: Prepare static files
+        id: static
+        if: ${{ hashFiles('package.json') == '' }}
+        run: echo "dir=." >> "$GITHUB_OUTPUT"
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ steps.build.outputs.dir || steps.static.outputs.dir }}
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
