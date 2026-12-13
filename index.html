@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Dota Dig — спуск к Древнему</title><meta name="theme-color" content="#121a20"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%23ff7839' d='M10 0 2 9l8 11 8-11z'/%3E%3Cpath fill='%23ac3017' d='M10 3v14l6-8z'/%3E%3C/svg%3E"><link rel="preload" href="/throne.webp" as="image"><link rel="stylesheet" href="/style.css?v=61"><script defer src="/game.js?v=61"></script></head>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Dota Dig — спуск к Древнему</title><meta name="theme-color" content="#121a20"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%23ff7839' d='M10 0 2 9l8 11 8-11z'/%3E%3Cpath fill='%23ac3017' d='M10 3v14l6-8z'/%3E%3C/svg%3E"><link rel="preload" href="throne.webp" as="image"><link rel="stylesheet" href="style.css?v=61"><script defer src="game.js?v=61"></script></head>
 <body class="menu">
 <header>
 <button class="sigil" data-act="home" aria-label="Dota Dig — главная"><svg aria-hidden="true" viewBox="0 0 48 48"><defs><linearGradient id="fire" x2=".36" y2="1"><stop stop-color="#fff3a5"/><stop offset=".34" stop-color="#ff9b45"/><stop offset="1" stop-color="#e74010"/></linearGradient></defs><path fill="url(#fire)" fill-rule="evenodd" d="M2 4L17 3 19 5 23 2 45 3 44 20 46 25 44 45 31 44 26 46 4 44 4 39 2 36 4 14ZM7 9L24 26 41 8 35 26 24 40 12 26ZM18 10L24 19 31 9Z"/></svg><span>DOTA DIG</span></button>
@@ -7,12 +7,12 @@
 <div id="lobby">
  <div id="scene" aria-hidden="true"><div id="dust"></div></div>
  <div class="rail">
-  <button class="identity" data-act="settings" title="Изменить профиль"><img src="/king.webp" alt=""><span><b id="nickname">Искатель</b><small>В главном меню</small></span><i data-icon="arrow"></i></button>
+  <button class="identity" data-act="settings" title="Изменить профиль"><img src="king.webp" alt=""><span><b id="nickname">Искатель</b><small>В главном меню</small></span><i data-icon="arrow"></i></button>
   <button class="numbers" data-act="stats"><span><b id="runs">0</b>Матчи</span><span><b id="best">0</b>Рекорд</span><span><b id="acc">—</b>Точность</span></button>
   <button class="cap" data-act="layers">Карта глубин <i data-icon="arrow"></i></button>
   <button id="places" data-act="layers" aria-label="Открыть карту глубин"></button>
   <button class="meter" data-act="stats"><span>Лучший спуск <b id="record"></b></span><span class="track"></span></button>
-  <button class="fighter" data-act="hero"><img src="/face.webp" alt=""><span><small>Ваш герой</small>Громыхала</span><i data-icon="arrow"></i></button>
+  <button class="fighter" data-act="hero"><img src="face.webp" alt=""><span><small>Ваш герой</small>Громыхала</span><i data-icon="arrow"></i></button>
  </div>
  <div class="brief" aria-live="polite">
   <div class="kicker">Викторина по Dota 2</div><h1>Игра дня</h1>
@@ -28,5 +28,5 @@
  </div>
  <button id="play" data-act="launch">Играть</button>
 </div>
-<div id="stage"><canvas aria-hidden="true"></canvas><main id="main"><p class="waiting">Загрузка мира…</p></main><div id="float"></div><div class="dock"><button class="hud" data-act="hero"><img src="/face.webp" alt="Громыхала"><span><b id="depth">0 / 80</b><small id="zone">Силы Света</small></span></button><button class="metal" data-act="details" id="details">Редкость</button><button class="metal" id="mode" data-act="mode">Тренировка</button></div></div>
+<div id="stage"><canvas aria-hidden="true"></canvas><main id="main"><p class="waiting">Загрузка мира…</p></main><div id="float"></div><div class="dock"><button class="hud" data-act="hero"><img src="face.webp" alt="Громыхала"><span><b id="depth">0 / 80</b><small id="zone">Силы Света</small></span></button><button class="metal" data-act="details" id="details">Редкость</button><button class="metal" id="mode" data-act="mode">Тренировка</button></div></div>
 <dialog id="modal"><button data-act="close" aria-label="Закрыть" class="close">×</button><article></article></dialog><div id="toast" role="status"></div></body></html>
